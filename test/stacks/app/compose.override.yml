@@ -1,0 +1,10 @@
+# override (second file in config_files), ${HOME} only in this comment
+services:
+  web:
+    environment:
+      - FROM_OVERRIDE=yes
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.app.rule=Host(`app.test`)
+      - traefik.http.routers.app.entrypoints=websecure
+      - traefik.http.services.app.loadbalancer.server.port=8000

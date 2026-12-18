@@ -1,0 +1,10 @@
+server {
+    listen 80;
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s ipv6=off;
+    location / {
+        set $upstream http://app-web-1:8000;
+        proxy_pass $upstream;
+    }
+    location = /healthz { return 200 "proxy ok\n"; }
+    location = /ip { return 200 "$remote_addr\n"; }
+}

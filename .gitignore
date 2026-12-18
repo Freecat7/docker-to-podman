@@ -1,0 +1,6 @@
+# local config and state, never part of the repository
+docker-to-podman.conf
+*.log
+*.tar
+*.tar.gz
+.env.local

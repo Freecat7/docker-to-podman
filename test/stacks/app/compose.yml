@@ -1,0 +1,51 @@
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file: ./web.env
+    volumes:
+      - ${WWW_DIR}:/www:ro
+    networks:
+      - proxy
+      - backend
+
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    networks:
+      backend:
+        ipv4_address: 172.30.0.10
+      jobs:
+
+  worker:
+    image: alpine:3.20
+    restart: on-failure
+    user: "33:33"
+    command: ["sh", "-c", "while true; do date +%s >> /data/www-data/ticks; sleep 2; done"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/data
+      - ./data/nested:/nested:ro
+      - ./config/app.conf:/etc/app.conf:ro
+      - "./my data:/space:ro"
+      - /srv/external/motd:/etc/motd-ext:ro
+    networks:
+      - jobs
+
+volumes:
+  redis-data:
+
+networks:
+  proxy:
+    external: true
+  backend:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  jobs:
+    internal: true

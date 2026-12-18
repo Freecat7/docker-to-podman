@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:${PG_TAG}
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: test
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  tool:
+    image: alpine:latest
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    volumes:
+      - type: volume
+        source: toolvol
+        target: /sub
+        volume:
+          subpath: sub
+
+volumes:
+  pgdata:
+  toolvol:

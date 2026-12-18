@@ -1,0 +1,23 @@
+# Traefik with the Docker provider: finds app-web through the (Podman) socket
+services:
+  traefik:
+    image: traefik:v3.6
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=proxy
+      - --entrypoints.websecure.address=:443
+      - --api.insecure=true
+      - --entrypoints.traefik.address=:8088
+    ports:
+      - "443:443"
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,12 @@
+name: misc
+services:
+  hostnet:
+    image: alpine:3.20
+    restart: unless-stopped
+    network_mode: host
+    command: ["sleep", "infinity"]
+  priv:
+    image: alpine:3.20
+    restart: unless-stopped
+    privileged: true
+    command: ["sleep", "infinity"]
